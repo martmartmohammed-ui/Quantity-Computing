@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحوسبة الكمية - عرض تقديمي متقدم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --quantum-primary: #0c0b1d;
+            --quantum-secondary: #12122d;
+            --quantum-accent: #00d9ff;
+            --quantum-accent2: #9d4edd;
+            --quantum-text: #f8f9fa;
+            --quantum-text-secondary: #b8b9c5;
+            --quantum-card-bg: rgba(20, 20, 50, 0.7);
+            --quantum-glow: 0 0 15px rgba(0, 217, 255, 0.5);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Noto Sans Arabic', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--quantum-primary) 0%, #1a1a3e 100%);
+            color: var(--quantum-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+
+        /* تأثيرات الخلفية الكمومية */
+        .quantum-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .quantum-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--quantum-accent) 0%, transparent 70%);
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(20px, -20px);
+            }
+
+            50% {
+                transform: translate(-15px, 15px);
+            }
+
+            75% {
+                transform: translate(10px, -10px);
+            }
+        }
+
+        /* الحاوية الرئيسية */
+        .presentation-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* الهيدر */
+        .presentation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--quantum-accent), var(--quantum-accent2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--quantum-primary);
+            box-shadow: var(--quantum-glow);
+        }
+
+        .logo-text h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(90deg, var(--quantum-accent), var(--quantum-accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .logo-text p {
+            color: var(--quantum-text-secondary);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .slide-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .slide-counter {
+            background: var(--quantum-card-bg);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .counter-current {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--quantum-accent);
+        }
+
+        .counter-total {
+            color: var(--quantum-text-secondary);
+            font-size: 1.2rem;
+        }
+
+        /* محتوى الشرائح - التصحيح هنا */
+        .slides-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: rgba(12, 11, 29, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 217, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .slides-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: opacity 0.5s, transform 0.5s;
+            opacity: 0;
+            transform: translateX(100%);
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+        }
+
+        /* أنواع الشرائح */
+        .slide-title {
+            text-align: center;
+            align-items: center;
+        }
+
+        .slide-title h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--quantum-accent), var(--quantum-accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .slide-title h3 {
+            font-size: 2rem;
+            color: var(--quantum-text-secondary);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .presenter-info {
+            margin-top: 60px;
+            padding: 30px;
+            background: var(--quantum-card-bg);
+            border-radius: 15px;
+            max-width: 700px;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .presenter-info p {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--quantum-text);
+        }
+
+        .presenter-info .supervisor {
+            color: var(--quantum-accent);
+            font-weight: 600;
+        }
+
+        .slide-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--quantum-accent);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .slide-content h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--quantum-accent), transparent);
+            border-radius: 2px;
+        }
+
+        .slide-content p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--quantum-text-secondary);
+        }
+
+        .slide-content p.highlight {
+            color: var(--quantum-text);
+            background: rgba(0, 217, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border-right: 4px solid var(--quantum-accent);
+        }
+
+        /* شريحة المقارنة */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .comparison-card {
+            background: var(--quantum-card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--quantum-accent);
+            box-shadow: var(--quantum-glow);
+        }
+
+        .comparison-card h3 {
+            font-size: 1.8rem;
+            color: var(--quantum-accent);
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .comparison-card ul {
+            list-style: none;
+        }
+
+        .comparison-card li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.2rem;
+            color: var(--quantum-text-secondary);
+            display: flex;
+            align-items: center;
+        }
+
+        .comparison-card li:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-card li i {
+            color: var(--quantum-accent);
+            margin-left: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* شريحة المكونات */
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .part-card {
+            background: var(--quantum-card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .part-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--quantum-accent2), transparent);
+        }
+
+        .part-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--quantum-accent2);
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .part-card h3 {
+            font-size: 1.6rem;
+            color: var(--quantum-accent2);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .part-card p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--quantum-text-secondary);
+        }
+
+        /* شريحة المزايا والعيوب */
+        .pros-cons-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .pros-card,
+        .cons-card {
+            border-radius: 15px;
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .pros-card {
+            background: rgba(0, 217, 255, 0.05);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+
+        .cons-card {
+            background: rgba(157, 78, 221, 0.05);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+        }
+
+        .pros-card:hover,
+        .cons-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .pros-card h3,
+        .cons-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .pros-card h3 {
+            color: var(--quantum-accent);
+        }
+
+        .cons-card h3 {
+            color: var(--quantum-accent2);
+        }
+
+        .pros-card ul,
+        .cons-card ul {
+            list-style: none;
+        }
+
+        .pros-card li,
+        .cons-card li {
+            padding: 12px 0;
+            font-size: 1.2rem;
+            color: var(--quantum-text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .pros-card li i {
+            color: var(--quantum-accent);
+        }
+
+        .cons-card li i {
+            color: var(--quantum-accent2);
+        }
+
+        /* شريحة التطبيقات */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .app-card {
+            background: var(--quantum-card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--quantum-accent);
+            box-shadow: var(--quantum-glow);
+        }
+
+        .app-card h3 {
+            font-size: 1.5rem;
+            color: var(--quantum-text);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .app-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--quantum-text-secondary);
+        }
+
+        /* شريحة الخلاصة */
+        .conclusion-slide {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .conclusion-slide p {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            color: var(--quantum-text);
+        }
+
+        .conclusion-slide .highlight {
+            color: var(--quantum-accent);
+            font-weight: 600;
+        }
+
+        /* أزرار التنقل */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .nav-btn {
+            background: var(--quantum-card-bg);
+            color: var(--quantum-accent);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background: var(--quantum-accent);
+            color: var(--quantum-primary);
+            transform: scale(1.1);
+            box-shadow: var(--quantum-glow);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .nav-btn:disabled:hover {
+            background: var(--quantum-card-bg);
+            color: var(--quantum-accent);
+            box-shadow: none;
+        }
+
+        /* مؤشر الشرائح */
+        .slide-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .indicator-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .indicator-dot.active {
+            background: var(--quantum-accent);
+            transform: scale(1.3);
+            box-shadow: var(--quantum-glow);
+        }
+
+        /* شريط التقدم */
+        .progress-container {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            border-radius: 0 0 20px 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--quantum-accent), var(--quantum-accent2));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 1200px) {
+            .slide {
+                padding: 30px;
+            }
+
+            .slide-title h2 {
+                font-size: 2.8rem;
+            }
+
+            .slide-content h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+
+            .comparison-grid,
+            .pros-cons-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .slide {
+                padding: 25px;
+            }
+
+            .slide-title h2 {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .presentation-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .slide-title h2 {
+                font-size: 2rem;
+            }
+
+            .slide-title h3 {
+                font-size: 1.5rem;
+            }
+
+            .slide-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .slide-content p {
+                font-size: 1.1rem;
+            }
+
+            .parts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .quantum-glow {
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+            }
+
+            to {
+                box-shadow: 0 0 20px rgba(0, 217, 255, 0.8), 0 0 30px rgba(157, 78, 221, 0.4);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- خلفية الجسيمات الكمومية -->
+    <div class="quantum-bg" id="quantum-bg"></div>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="presentation-container">
+        <!-- الهيدر -->
+        <header class="presentation-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>الحوسبة الكمية</h1>
+                    <p>عرض تقديمي متقدم - Quantity Computing</p>
+                </div>
+            </div>
+            <div class="slide-controls">
+                <div class="slide-counter">
+                    <span class="counter-current" id="current-slide">1</span>
+                    <span class="counter-total"> / 9</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- محتوى الشرائح -->
+        <div class="slides-container">
+            <div class="slides-wrapper" id="slides-wrapper">
+                <!-- الشريحة 1: العنوان -->
+                <section class="slide slide-title active" data-slide="1">
+                    <div class="slide-content">
+                        <h2>الحوسبة الكمية</h2>
+                        <h3>Quantity Computing</h3>
+                        <div class="presenter-info">
+                            <p class="supervisor">إشراف الدكتور: علي الحكمي</p>
+                            <p>إعداد الطالب: محمد عدنان بجاش</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- الشريحة 2: المقدمة -->
+                <section class="slide" data-slide="2">
+                    <div class="slide-content">
+                        <h2>المقدمة</h2>
+                        <p class="highlight">تعد "الحواسيب العملاقة" التي تصل في سرعتها لمعالجة أكثر من ٣٥ مليون مليون
+                            عملية في الثانية الواحدة من أكبر إنجازات الحوسبة.</p>
+                        <p>إلا أن هناك ما هو أعظم من ذلك، فلم يقف العلم عند هذه القدرة بل قام بتطوير "حواسيب كمية"
+                            يمكنها معالجة مشكلات تتطلب ٦ مليارات سنة في ثواني.</p>
+                        <p>وهذا يدل على اتجاه العالم اليوم لمضاعفة قدرة الكمبيوترات الحسابية، وتصغير حجمها، وبالتالي
+                            التقليل من أسعارها حسب "قانون مور".</p>
+                    </div>
+                </section>
+
+                <!-- الشريحة 3: المفهوم -->
+                <section class="slide" data-slide="3">
+                    <div class="slide-content">
+                        <h2>المفهوم</h2>
+                        <p>مجال في علوم الحاسوب يسخر خواص ميكانيكا الكم الفريدة، لتحقيق سرعة معالجة وحلول لمسائل تفوق
+                            قدرة أسرع كمبيوتر عملاق على وجه الأرض.</p>
+
+                        <div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 30px;">
+                            <div
+                                style="flex: 1; min-width: 300px; background: rgba(0, 217, 255, 0.1); padding: 25px; border-radius: 15px; border-right: 4px solid var(--quantum-accent);">
+                                <h3
+                                    style="color: var(--quantum-accent); margin-bottom: 15px; font-size: 1.6rem; display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-link"></i> التشابك الكمي
+                                </h3>
+                                <p style="color: var(--quantum-text-secondary); font-size: 1.2rem; line-height: 1.7;">
+                                    جسيمان يسمح لهما بالتفاعل ثم يفصلا، وعلى بعد المسافة بينهما يمكن معرفة قياس أحدهما
+                                    بمعرفة الآخر.
+                                </p>
+                            </div>
+                            <div
+                                style="flex: 1; min-width: 300px; background: rgba(157, 78, 221, 0.1); padding: 25px; border-radius: 15px; border-right: 4px solid var(--quantum-accent2);">
+                                <h3
+                                    style="color: var(--quantum-accent2); margin-bottom: 15px; font-size: 1.6rem; display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-layer-group"></i> التراكب الكمي
+                                </h3>
+                                <p style="color: var(--quantum-text-secondary); font-size: 1.2rem; line-height: 1.7;">
+                                    نظام يمكن أن يكون في حالتين (٠,١) بنفس الوقت، حتى لحظة القياس.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- الشريحة 4: المقارنة -->
+                <section class="slide" data-slide="4">
+                    <div class="slide-content">
+                        <h2>الفرق بين الحاسوب العادي والكمي</h2>
+                        <div class="comparison-grid">
+                            <div class="comparison-card">
+                                <h3><i class="fas fa-desktop"></i> الحاسوب العادي</h3>
+                                <ul>
+                                    <li><i class="fas fa-circle"></i> شكل البيانات: بت (Bit) - إما 0 أو 1</li>
+                                    <li><i class="fas fa-circle"></i> نبضات كهربائية وضوئية</li>
+                                    <li><i class="fas fa-circle"></i> يتعامل مع البيانات بالتسلسل</li>
+                                    <li><i class="fas fa-circle"></i> يحل أغلب المشاكل</li>
+                                    <li><i class="fas fa-circle"></i> يعمل في بيئة عادية (درجة حرارة الغرفة)</li>
+                                </ul>
+                            </div>
+                            <div class="comparison-card">
+                                <h3><i class="fas fa-atom"></i> الحاسوب الكمي</h3>
+                                <ul>
+                                    <li><i class="fas fa-circle"></i> شكل البيانات: كيوبت (Qubit) - 0 و 1 في نفس الوقت
+                                    </li>
+                                    <li><i class="fas fa-circle"></i> أيونات وفوتونات وإلكترونات</li>
+                                    <li><i class="fas fa-circle"></i> يتعامل مع البيانات دفعة واحدة</li>
+                                    <li><i class="fas fa-circle"></i> يحل أصعب المشاكل</li>
+                                    <li><i class="fas fa-circle"></i> يعمل في بيئة درجة حرارتها صفر كلفن (-273°C)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- الشريحة 5: فكرة العمل -->
+                <section class="slide" data-slide="5">
+                    <div class="slide-content">
+                        <h2>فكرة عمل الكمبيوتر الكمي</h2>
+                        <p>على اعتبار "الذرة" هي أصغر جزء في الكون، يمكن القول أن الكمبيوتر الكلاسيكي هو كمبيوتر كمي لكن
+                            يتجاهل الخواص الكمية في حساباته، فيفشل في استغلال كل قوته.</p>
+
+                        <div
+                            style="margin-top: 40px; background: rgba(20, 20, 50, 0.8); padding: 25px; border-radius: 15px; border: 1px solid rgba(0, 217, 255, 0.3);">
+                            <h3 style="color: var(--quantum-accent); margin-bottom: 15px; font-size: 1.5rem;">مثال
+                                توضيحي:</h3>
+                            <p style="color: var(--quantum-text-secondary); font-size: 1.3rem; line-height: 1.8;">
+                                يمكن تشبيه ذلك بالعب كرة قدم يلعب برجل واحدة، مهما كانت سرعته لن يستطيع مُجارة بقية
+                                اللاعبين الذين يستخدمون كلا الرجلين.
+                            </p>
+                        </div>
+
+                        <p style="margin-top: 30px;">الحاسوب الكلاسيكي آلة تحسب بشكل تسلسلي وتخزن البيانات على شكل وحدات
+                            وأصفار، بينما الكمبيوتر الكمي يستخدم "الكيوبت" بدلاً من البت، مما يسمح بالوحدات والأصفار مع
+                            بعض باحتمالات متعددة.</p>
+                    </div>
+                </section>
+
+                <!-- الشريحة 6: المكونات -->
+                <section class="slide" data-slide="6">
+                    <div class="slide-content">
+                        <h2>مكونات الحاسب الكمي</h2>
+                        <div class="parts-grid">
+                            <div class="part-card">
+                                <h3><i class="fas fa-microchip"></i> المعالج الكمي (QPU)</h3>
+                                <p>بحجم المعالج العادي، يحتوي على الكيوبت الفعلية المتصلة ببعضها البعض، وتستخدم حواسيب
+                                    عادية للإدخال والإخراج.</p>
+                            </div>
+                            <div class="part-card">
+                                <h3><i class="fas fa-snowflake"></i> نظام التبريد الفائق</h3>
+                                <p>يعمل على تبريد المواد حتى الصفر المطلق بحيث تختفي المقاومة الكهربائية تماماً، مما
+                                    يجعل حجم الحواسيب الكمية كبيراً.</p>
+                            </div>
+                            <div class="part-card">
+                                <h3><i class="fas fa-gamepad"></i> وحدة التحكم</h3>
+                                <p>تتحكم بالكيوبت من خلال نبضات فوتونية مسؤولة عن القراءة والكتابة والتغيير في الكيوبت.
+                                </p>
+                            </div>
+                            <div class="part-card">
+                                <h3><i class="fas fa-code"></i> السوفتوير الكمي</h3>
+                                <p>يحول الأوامر البشرية المكتوبة بلغة برمجة (مثل لغة الكيو شارب) إلى إشارات ميكروويف
+                                    دقيقة ترسل إلى الكيوبت.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- الشريحة 7: المزايا والعيوب -->
+                <section class="slide" data-slide="7">
+                    <div class="slide-content">
+                        <h2>مزايا وعيوب الحاسب الكمي</h2>
+                        <div class="pros-cons-container">
+                            <div class="pros-card">
+                                <h3>المزايا</h3>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> معالجة مسائل مستحيلة على الحواسيب التقليدية</li>
+                                    <li><i class="fas fa-check"></i> تسريع الذكاء الاصطناعي والتعلم الآلي</li>
+                                    <li><i class="fas fa-check"></i> محاكاة الأنظمة الكمية بدقة عالية</li>
+                                    <li><i class="fas fa-check"></i> بحث سريع في قواعد البيانات الضخمة</li>
+                                </ul>
+                            </div>
+                            <div class="cons-card">
+                                <h3>العيوب</h3>
+                                <ul>
+                                    <li><i class="fas fa-times"></i> حساسية مفرطة للضوضاء والتداخل الخارجي</li>
+                                    <li><i class="fas fa-times"></i> تكلفة خيالية للبناء والتشغيل</li>
+                                    <li><i class="fas fa-times"></i> استخدامات محدودة وليست للمهام اليومية</li>
+                                    <li><i class="fas fa-times"></i> صعوبة البرمجة والتطوير</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- الشريحة 8: التطبيقات -->
+                <section class="slide" data-slide="8">
+                    <div class="slide-content">
+                        <h2>تطبيقات الحاسب الكمي</h2>
+                        <div class="apps-grid">
+                            <div class="app-card">
+                                <h3><i class="fas fa-pills"></i> مجال الدواء</h3>
+                                <p>محاكاة سرعة الجزيئات تسرع عملية البحث العلمي في إيجاد أدوية جديدة لأمراض مستعصية.</p>
+                            </div>
+                            <div class="app-card">
+                                <h3><i class="fas fa-flask"></i> مجال الكيمياء</h3>
+                                <p>دراسة سرعة الجزيئات للتقليل من خطر الانبعاثات السامة.</p>
+                            </div>
+                            <div class="app-card">
+                                <h3><i class="fas fa-robot"></i> الذكاء الاصطناعي</h3>
+                                <p>سرعة التعامل مع كمية كبيرة من البيانات بأكثر من بُعد في نفس الوقت.</p>
+                            </div>
+                            <div class="app-card">
+                                <h3><i class="fas fa-lock"></i> الأمن السيبراني</h3>
+                                <p>اختراق الشفرات المعقدة مثل خوارزمية "شور" لتحليل الأعداد الكبيرة إلى عواملها الأولية.
+                                </p>
+                            </div>
+                            <div class="app-card">
+                                <h3><i class="fas fa-globe"></i> تحسين الشبكات</h3>
+                                <p>تحسين الشبكات العالمية من خلال تقليل الازدحام.</p>
+                            </div>
+                            <div class="app-card">
+                                <h3><i class="fas fa-chart-line"></i> الاقتصاد</h3>
+                                <p>تقليل المخاطر المالية للشركات والمؤسسات.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- الشريحة 9: الخلاصة -->
+                <section class="slide" data-slide="9">
+                    <div class="slide-content conclusion-slide">
+                        <h2>الخلاصة</h2>
+                        <p>الحاسب الكمي <span class="highlight">ليس بديلاً عن الحاسب التقليدي</span>، وليس أسرع دائماً
+                            إنما يغير قواعد اللعبة في مجالات محددة.</p>
+                        <p>الحاسب التقليدي أفضل بكثير لأغلب المستخدمين والمهام اليومية، وهذا يعني أنه <span
+                                class="highlight">لن يأتي يوم ونحن نمتلك حاسوب كمي في منازلنا</span> للقيام بمهام عادية.
+                        </p>
+                        <p>الحواسيب الكمية في تطور مستمر ولو بطيء مقارنة مع تطور غيره من الحواسيب، مازلنا في البداية
+                            وربما تكون من المساهمين في تغيير شكل التكنولوجيا بهذا المجال في المستقبل.</p>
+
+                        <div
+                            style="margin-top: 50px; padding: 25px; background: rgba(0, 217, 255, 0.1); border-radius: 15px; border: 1px solid rgba(0, 217, 255, 0.3);">
+                            <h3 style="color: var(--quantum-accent); margin-bottom: 15px;">شكراً لحسن الإصغاء</h3>
+                            <p style="color: var(--quantum-text-secondary); font-size: 1.2rem;">اطرح استفسارك ؟</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- شريط التقدم -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل -->
+        <div class="nav-buttons">
+            <button class="nav-btn" id="prev-btn" disabled>
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="nav-btn" id="next-btn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <!-- مؤشر الشرائح -->
+        <div class="slide-indicator" id="slide-indicator"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // عناصر DOM
+            const slidesWrapper = document.getElementById('slides-wrapper');
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const currentSlideElement = document.getElementById('current-slide');
+            const progressBar = document.getElementById('progress-bar');
+            const slideIndicator = document.getElementById('slide-indicator');
+            const quantumBg = document.getElementById('quantum-bg');
+
+            // تهيئة المتغيرات
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            // إنشاء جسيمات الخلفية
+            createParticles();
+
+            // إنشاء نقاط المؤشر
+            createIndicatorDots();
+
+            // تحديث العرض
+            updatePresentation();
+
+            // وظائف
+            function createParticles() {
+                const particleCount = 30;
+
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('quantum-particle');
+
+                    // أحجام عشوائية
+                    const size = Math.random() * 60 + 10;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+
+                    // مواقع عشوائية
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+
+                    // تأخيرات عشوائية للحركة
+                    particle.style.animationDelay = `${Math.random() * 10}s`;
+
+                    // ألوان عشوائية بين اللونين
+                    const hue = Math.random() > 0.5 ?
+                        `rgba(0, 217, 255, ${Math.random() * 0.3 + 0.1})` :
+                        `rgba(157, 78, 221, ${Math.random() * 0.3 + 0.1})`;
+
+                    particle.style.background = `radial-gradient(circle, ${hue} 0%, transparent 70%)`;
+
+                    quantumBg.appendChild(particle);
+                }
+            }
+
+            function createIndicatorDots() {
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('div');
+                    dot.classList.add('indicator-dot');
+                    if (i === 0) dot.classList.add('active');
+                    dot.dataset.slide = i;
+                    dot.addEventListener('click', () => goToSlide(i));
+                    slideIndicator.appendChild(dot);
+                }
+            }
+
+            function updatePresentation() {
+                // تحديث الشرائح النشطة
+                slides.forEach((slide, index) => {
+                    if (index === currentSlide) {
+                        slide.classList.add('active');
+                    } else {
+                        slide.classList.remove('active');
+                    }
+                });
+
+                // تحديث رقم الشريحة الحالية
+                currentSlideElement.textContent = currentSlide + 1;
+
+                // تحديث شريط التقدم
+                const progress = ((currentSlide + 1) / totalSlides) * 100;
+                progressBar.style.width = `${progress}%`;
+
+                // تحديث حالة الأزرار
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === totalSlides - 1;
+
+                // تحديث نقاط المؤشر
+                document.querySelectorAll('.indicator-dot').forEach((dot, index) => {
+                    if (index === currentSlide) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            }
+
+            function goToSlide(slideIndex) {
+                if (slideIndex >= 0 && slideIndex < totalSlides) {
+                    currentSlide = slideIndex;
+                    updatePresentation();
+                }
+            }
+
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updatePresentation();
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updatePresentation();
+                }
+            }
+
+            // إضافة مستمعي الأحداث
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+
+            // التنقل بلوحة المفاتيح
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'Right') {
+                    prevSlide();
+                } else if (e.key === 'ArrowLeft' || e.key === 'Left') {
+                    nextSlide();
+                } else if (e.key >= 1 && e.key <= 9) {
+                    const slideNum = parseInt(e.key) - 1;
+                    if (slideNum < totalSlides) {
+                        goToSlide(slideNum);
+                    }
+                }
+            });
+
+            // دعم اللمس للأجهزة المحمولة
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            slidesWrapper.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+
+            slidesWrapper.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        // سحب لليسار - التالي
+                        nextSlide();
+                    } else {
+                        // سحب لليمين - السابق
+                        prevSlide();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
